@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      LifeSync &amp; Myo-Guard — Smart Patch-Edge Intelligence untuk Supresi
+      Sudden Cardiac Death
+    </title>
+    <meta
+      name="description"
+      content="Portal ekosistem LifeSync & Myo-Guard: 3D Perangkat Myo-Guard, Web App LifeSync, dan Web Dashboard Dokter. Inovasi Preventive Cardiology Universitas Mataram — Garuda Fest 2026." />
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            },
+            colors: {
+              navy: {
+                950: "#060B18",
+                900: "#0B1224",
+                800: "#0F172A",
+              },
+            },
+            animation: {
+              "pulse-slow": "pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              float: "float 6s ease-in-out infinite",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-6px)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom minimal keyframes for live ECG line & glass accents -->
+    <style>
+      body {
+        background-color: #060b18;
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      /* Animated ECG waveform drawing effect */
+      .ecg-path {
+        stroke-dasharray: 1200;
+        stroke-dashoffset: 1200;
+        animation: ecg-draw 4.2s linear infinite;
+      }
+
+      @keyframes ecg-draw {
+        0% {
+          stroke-dashoffset: 1200;
+          opacity: 0.25;
+        }
+        12% {
+          opacity: 1;
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          stroke-dashoffset: 0;
+          opacity: 0.2;
+        }
+      }
+
+      /* Subtle glassmorphism card styling */
+      .glass-card {
+        background: linear-gradient(
+          145deg,
+          rgba(15, 23, 42, 0.78),
+          rgba(11, 18, 36, 0.62)
+        );
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      /* Ambient background mesh */
+      .hero-glow {
+        background: radial-gradient(
+            circle at 18% 15%,
+            rgba(6, 182, 212, 0.16) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(37, 99, 235, 0.18) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 50% 65%,
+            rgba(244, 63, 94, 0.08) 0%,
+            transparent 50%
+          );
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <!-- ==================== STICKY GLASS NAVBAR ==================== -->
+    <header
+      class="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#060B18]/80 backdrop-blur-xl">
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <!-- Brand Logo -->
+        <a
+          href="#portal"
+          class="group flex items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400/60">
+          <div
+            class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-indigo-700 shadow-lg shadow-cyan-500/20">
+            <i data-lucide="heart-pulse" class="h-5 w-5 text-white"></i>
+            <span class="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+              <span
+                class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
+              <span
+                class="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+            </span>
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-display text-lg font-extrabold tracking-tight text-white"
+              >LifeSync</span
+            >
+            <span class="text-[11px] font-medium tracking-wide text-cyan-400"
+              >Myo-Guard Ecosystem</span
+            >
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav
+          class="hidden items-center gap-7 md:flex"
+          aria-label="Navigasi Utama">
+          <a
+            href="#portal"
+            class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400"
+            >Portal Utama</a
+          >
+          <a
+            href="#ekosistem"
+            class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400"
+            >Ekosistem</a
+          >
+          <a
+            href="#alur-kerja"
+            class="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400"
+            >Alur Kerja</a
+          >
+        </nav>
+
+        <!-- Right Actions: Settings Modal Button & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 p-2.5 text-slate-300 transition-colors hover:border-slate-700 hover:text-white md:hidden"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-slate-800/80 bg-[#060B18]/95 px-4 pb-4 pt-2 backdrop-blur-xl md:hidden">
+        <div class="flex flex-col space-y-1">
+          <a
+            href="#portal"
+            class="mobile-nav-link rounded-xl px-3 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800/70 hover:text-cyan-400"
+            >Portal Utama</a
+          >
+          <a
+            href="#ekosistem"
+            class="mobile-nav-link rounded-xl px-3 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800/70 hover:text-cyan-400"
+            >Ringkasan Ekosistem</a
+          >
+          <a
+            href="#alur-kerja"
+            class="mobile-nav-link rounded-xl px-3 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-800/70 hover:text-cyan-400"
+            >Alur Kerja Sistem</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== HERO SECTION & 3 PORTAL BUTTONS ==================== -->
+      <section
+        id="portal"
+        class="hero-glow relative overflow-hidden pb-16 pt-10 sm:pb-24 sm:pt-16 lg:pt-20">
+        <!-- Subtle Background Grid Pattern -->
+        <div
+          class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <!-- Hero Text Header -->
+          <div class="mx-auto max-w-4xl text-center">
+            <!-- Competition Badge -->
+
+            <!-- Main Headline -->
+            <h1
+              class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              LifeSync
+              <span
+                class="bg-gradient-to-r from-cyan-400 via-blue-400 to-rose-400 bg-clip-text text-transparent"
+                >&amp; Myo-Guard</span
+              >
+            </h1>
+
+            <!-- Subheadline -->
+            <p
+              class="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base lg:text-lg">
+              Supresi
+              <span class="font-semibold text-white">Sudden Cardiac Death</span>
+              dan Akselerasi Diagnostik Berbasis
+              <span class="font-semibold text-cyan-300"
+                >Smart Patch-Edge Intelligence</span
+              >
+              melalui Deteksi
+              <span class="font-semibold text-rose-300">Silent Arrhythmia</span>
+              pada Kaskade Inflamasi
+              <span class="font-semibold text-white">NF-&kappa;B</span>.
+            </p>
+
+            <!-- Live Animated ECG Strip & Feature Pills -->
+            <div class="mx-auto mt-7 max-w-2xl">
+              <div
+                class="relative flex items-center justify-center overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-950/60 px-4 py-3 shadow-inner">
+                <div
+                  class="mr-3 hidden items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300 sm:flex">
+                  <span
+                    class="h-1.5 w-1.5 rounded-full bg-rose-500 animate-ping"></span>
+                  <span>LIVE ECG</span>
+                </div>
+                <svg
+                  viewBox="0 0 600 64"
+                  class="h-10 w-full max-w-lg"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true">
+                  <defs>
+                    <linearGradient
+                      id="ecgGradient"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="0%">
+                      <stop
+                        offset="0%"
+                        stop-color="#06B6D4"
+                        stop-opacity="0.2" />
+                      <stop offset="40%" stop-color="#06B6D4" />
+                      <stop offset="75%" stop-color="#3B82F6" />
+                      <stop offset="100%" stop-color="#F43F5E" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Baseline subtle grid -->
+                  <line
+                    x1="0"
+                    y1="32"
+                    x2="600"
+                    y2="32"
+                    stroke="rgba(148,163,184,0.12)"
+                    stroke-width="1"
+                    stroke-dasharray="4 4" />
+                  <!-- ECG Path -->
+                  <path
+                    class="ecg-path"
+                    d="M0 32 L55 32 L68 32 L76 24 L84 32 L98 32 L106 38 L116 8 L127 54 L136 28 L146 32 L162 32 L174 22 L188 32 L250 32 L264 24 L272 32 L286 32 L294 38 L304 8 L315 54 L324 28 L334 32 L352 32 L364 22 L378 32 L440 32 L454 24 L462 32 L476 32 L484 38 L494 8 L505 54 L514 28 L524 32 L542 32 L554 22 L568 32 L600 32"
+                    stroke="url(#ecgGradient)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+                <div
+                  class="ml-3 hidden text-right font-mono text-xs font-bold text-cyan-300 sm:block">
+                  74
+                  <span class="text-[10px] font-normal text-slate-400"
+                    >BPM</span
+                  >
+                </div>
+              </div>
+
+              <!-- Status Pills -->
+              <div
+                class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300">
+                  <i data-lucide="cpu" class="h-3.5 w-3.5 text-cyan-400"></i>
+                  TinyML On-Device
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300">
+                  <i
+                    data-lucide="activity"
+                    class="h-3.5 w-3.5 text-blue-400"></i>
+                  4 Elektroda EKG
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300">
+                  <i data-lucide="dna" class="h-3.5 w-3.5 text-emerald-400"></i>
+                  Biomarker NF-&kappa;B
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300">
+                  <i data-lucide="siren" class="h-3.5 w-3.5 text-rose-400"></i>
+                  Auto-SOS
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== 3 PROMINENT PORTAL ACTION BUTTONS ==================== -->
+          <div class="mt-10 sm:mt-14">
+            <div
+              class="mb-4 flex items-center justify-center gap-2 text-center">
+              <span
+                class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
+                >Portal Akses Utama Ekosistem</span
+              >
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+              <!-- BUTTON 1: 3D Perangkat Myo-Guard -->
+              <a
+                id="link-myoguard-3d"
+                href="https://myoguard-beta.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-cyan-500/30 p-6 shadow-xl shadow-cyan-950/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-400 hover:shadow-cyan-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-400 active:scale-[0.99] sm:p-7">
+                <!-- Hover Ambient Glow -->
+                <div
+                  class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-cyan-500/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                <div>
+                  <div class="flex items-start justify-between gap-4">
+                    <div
+                      class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 text-cyan-300 shadow-inner transition-transform duration-300 group-hover:scale-110">
+                      <i data-lucide="box" class="h-7 w-7"></i>
+                    </div>
+                    <span
+                      class="inline-flex items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-300">
+                      01 &bull; Hardware 3D
+                    </span>
+                  </div>
+
+                  <h2
+                    class="mt-5 font-display text-xl font-bold text-white transition-colors group-hover:text-cyan-300 sm:text-2xl">
+                    3D Perangkat Myo-Guard
+                  </h2>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    Eksplorasi model 3D interaktif Smart Patch EKG 4-elektroda,
+                    arsitektur chip TinyML &amp; sensor biomarker NF-&kappa;B.
+                  </p>
+                </div>
+
+                <div
+                  class="mt-6 flex items-center justify-between rounded-2xl bg-cyan-500 px-4 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/25 transition-all duration-300 group-hover:bg-cyan-400">
+                  <span>Buka Model 3D</span>
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </div>
+              </a>
+
+              <!-- BUTTON 2: Web App LifeSync -->
+              <a
+                id="link-lifesync-app"
+                href="https://lifesyncapp-phi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-blue-500/35 p-6 shadow-xl shadow-blue-950/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-400 hover:shadow-blue-500/25 focus:outline-none focus:ring-2 focus:ring-blue-400 active:scale-[0.99] sm:p-7">
+                <!-- Hover Ambient Glow -->
+                <div
+                  class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-500/20 blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                <div>
+                  <div class="flex items-start justify-between gap-4">
+                    <div
+                      class="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-400/30 bg-gradient-to-br from-blue-600/25 to-rose-500/20 text-blue-300 shadow-inner transition-transform duration-300 group-hover:scale-110">
+                      <i data-lucide="smartphone" class="h-7 w-7"></i>
+                    </div>
+                    <span
+                      class="inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-300">
+                      02 &bull; Aplikasi Pasien
+                    </span>
+                  </div>
+
+                  <h2
+                    class="mt-5 font-display text-xl font-bold text-white transition-colors group-hover:text-blue-300 sm:text-2xl">
+                    Web App LifeSync
+                  </h2>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    Akses aplikasi monitoring pasien, tampilan Live ECG, HRV
+                    &amp; QT Interval, serta Early Warning System otomatis.
+                  </p>
+                </div>
+
+                <div
+                  class="mt-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all duration-300 group-hover:from-blue-500 group-hover:to-cyan-400">
+                  <span>Buka Web LifeSync</span>
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </div>
+              </a>
+
+              <!-- BUTTON 3: Web Dashboard Dokter -->
+              <a
+                id="link-doctor-dashboard"
+                href="https://doctorlifesync.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-rose-500/30 p-6 shadow-xl shadow-rose-950/20 transition-all duration-300 hover:-translate-y-1.5 hover:border-rose-400 hover:shadow-rose-500/20 focus:outline-none focus:ring-2 focus:ring-rose-400 active:scale-[0.99] sm:p-7">
+                <!-- Hover Ambient Glow -->
+                <div
+                  class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-rose-500/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"></div>
+
+                <div>
+                  <div class="flex items-start justify-between gap-4">
+                    <div
+                      class="flex h-14 w-14 items-center justify-center rounded-2xl border border-rose-400/30 bg-gradient-to-br from-rose-500/20 to-indigo-600/20 text-rose-300 shadow-inner transition-transform duration-300 group-hover:scale-110">
+                      <i data-lucide="stethoscope" class="h-7 w-7"></i>
+                    </div>
+                    <span
+                      class="inline-flex items-center rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-semibold text-rose-300">
+                      03 &bull; Portal Klinis
+                    </span>
+                  </div>
+
+                  <h2
+                    class="mt-5 font-display text-xl font-bold text-white transition-colors group-hover:text-rose-300 sm:text-2xl">
+                    Web Dashboard Dokter
+                  </h2>
+                  <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    Portal pemantauan klinis real-time untuk dokter spesialis,
+                    analitik populasi pasien &amp; log alert darurat Auto-SOS.
+                  </p>
+                </div>
+
+                <div
+                  class="mt-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition-all duration-300 group-hover:from-rose-400 group-hover:to-pink-500">
+                  <span>Buka Dashboard Dokter</span>
+                  <i
+                    data-lucide="arrow-up-right"
+                    class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== RINGKASAN EKOSISTEM (4 CARDS) ==================== -->
+      <section
+        id="ekosistem"
+        class="relative border-t border-slate-800/80 bg-[#080F20] py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <span
+              class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400"
+              >Arsitektur Terintegrasi</span
+            >
+            <h2
+              class="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+              Ringkasan Ekosistem LifeSync
+            </h2>
+            <p class="mt-3 text-sm text-slate-400 sm:text-base">
+              Mengubah data elektrofisiologis dan biomarker inflamasi dari
+              sekadar rekaman pemeriksaan menjadi pemicu respons klinis yang
+              cepat.
+            </p>
+          </div>
+
+          <div
+            class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Card 1: Myo-Guard Smart Patch -->
+            <div
+              class="glass-card rounded-2xl border border-slate-800 p-6 transition-all hover:border-cyan-500/40">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+                <i data-lucide="cpu" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">
+                Myo-Guard Smart Patch
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Perangkat wearable dada untuk akuisisi sinyal jantung dan
+                inferensi on-device tanpa ketergantungan internet.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span> 4
+                  Elektroda EKG Presisi Tinggi
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                  Chip TinyML (Edge AI On-Device)
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span> BLE
+                  Low Energy &amp; Baterai 72 Jam
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                  Hypoalergenik &amp; Waterproof IP67
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card 2: LifeSync App -->
+            <div
+              class="glass-card rounded-2xl border border-slate-800 p-6 transition-all hover:border-blue-500/40">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                <i data-lucide="heart-pulse" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">
+                LifeSync App
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Pusat informasi personal bagi pengguna untuk memantau tren
+                jantung harian dan menerima peringatan dini.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                  Status Normal, Waspada &amp; Kritis
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+                  Live ECG Feed Real-Time
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+                  Analitik Heart Rate, HRV &amp; QT Interval
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+                  Profil Medis &amp; Riwayat Kesehatan
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card 3: Web Dashboard Dokter -->
+            <div
+              class="glass-card rounded-2xl border border-slate-800 p-6 transition-all hover:border-indigo-500/40">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+                <i data-lucide="monitor" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">
+                Web Dashboard Dokter
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Platform klinis bagi dokter spesialis kardiologi untuk
+                pemantauan telemetri jarak jauh dan tindak lanjut cepat.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+                  Histori &amp; Segmen EKG Pasien
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+                  Status &amp; Alert Log NF-&kappa;B
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+                  Lokasi GPS Terakhir Pasien
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+                  Analitik Risiko Populasi
+                </li>
+              </ul>
+            </div>
+
+            <!-- Card 4: Auto-SOS Alert -->
+            <div
+              class="glass-card rounded-2xl border border-slate-800 p-6 transition-all hover:border-rose-500/40">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/15 text-rose-400">
+                <i data-lucide="bell-ring" class="h-5 w-5"></i>
+              </div>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">
+                Auto-SOS Alert
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Mekanisme keselamatan otomatis yang memangkas jeda waktu antara
+                deteksi aritmia kritis dan pertolongan darurat.
+              </p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+                  Terpicu Otomatis saat Status KRITIS
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+                  Kirim Koordinat GPS &amp; Data Medis
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+                  Notifikasi ke Rumah Sakit &amp; Keluarga
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+                  Integrasi Arah ke RS Terdekat
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ALUR KERJA SISTEM (6 STEPS) ==================== -->
+      <section
+        id="alur-kerja"
+        class="relative border-t border-slate-800/80 bg-[#060B18] py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <span
+              class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400"
+              >End-to-End Workflow</span
+            >
+            <h2
+              class="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl lg:text-4xl">
+              Alur Kerja Sistem LifeSync
+            </h2>
+            <p class="mt-3 text-sm text-slate-400 sm:text-base">
+              Enam tahapan terpadu dari pembacaan sensor EKG di dada hingga
+              respons medis penyelamatan nyawa.
+            </p>
+          </div>
+
+          <div
+            class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Step 1 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 font-display text-sm font-bold text-cyan-300 ring-1 ring-cyan-500/40"
+                  >1</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Patch Menempel di Dada
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Smart Patch Myo-Guard membaca sinyal elektrofisiologis EKG dan
+                parameter inflamasi secara kontinu saat aktivitas harian.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-500/20 font-display text-sm font-bold text-blue-300 ring-1 ring-blue-500/40"
+                  >2</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Analisis TinyML On-Device
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Algoritma Edge AI langsung memproses data di perangkat secara
+                real-time untuk mendeteksi risiko NF-&kappa;B &amp; silent
+                arrhythmia.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500/20 font-display text-sm font-bold text-amber-300 ring-1 ring-amber-500/40"
+                  >3</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Hasil &amp; Peringatan di Aplikasi
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Hasil analisis dikirim via BLE ke aplikasi LifeSync dengan
+                klasifikasi Early Warning System: Normal, Waspada, atau Kritis.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-500/20 font-display text-sm font-bold text-rose-300 ring-1 ring-rose-500/40"
+                  >4</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Peringatan Darurat Auto-SOS
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Saat status KRITIS terdeteksi, sistem otomatis mengirimkan
+                lokasi GPS dan data medis pasien ke kontak darurat &amp; rumah
+                sakit.
+              </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 font-display text-sm font-bold text-indigo-300 ring-1 ring-indigo-500/40"
+                  >5</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Pemantauan Dashboard Dokter
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Dokter spesialis memantau histori EKG, status NF-&kappa;B, dan
+                log peringatan pasien secara real-time melalui Web Dashboard.
+              </p>
+            </div>
+
+            <!-- Step 6 -->
+            <div
+              class="glass-card relative rounded-2xl border border-slate-800/90 p-5">
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 font-display text-sm font-bold text-emerald-300 ring-1 ring-emerald-500/40"
+                  >6</span
+                >
+                <h3 class="font-display text-base font-bold text-white">
+                  Tindakan Cepat Menyelamatkan
+                </h3>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Sinergi respons cepat keluarga dan tenaga medis meningkatkan
+                peluang keselamatan pasien dari risiko Sudden Cardiac Death.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-800/80 bg-[#050914] py-10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+          <div>
+            <div
+              class="flex items-center justify-center gap-2 md:justify-start">
+              <i data-lucide="heart-pulse" class="h-5 w-5 text-cyan-400"></i>
+              <span class="font-display text-base font-bold text-white"
+                >Tim LifeSync &mdash; Universitas Mataram</span
+              >
+            </div>
+            <p class="mt-1.5 text-xs text-slate-400 sm:text-sm">
+              Zamil Hukmi &bull; Fauzan Hari Ramdani &bull; Gilang Maulana
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== MODAL PENGATURAN LINK ==================== -->
+    <div
+      id="settings-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title">
+      <div
+        class="glass-card w-full max-w-lg rounded-3xl border border-slate-700/80 p-6 shadow-2xl">
+        <div
+          class="flex items-center justify-between border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div
+              class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+              <i data-lucide="sliders-horizontal" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3
+                id="modal-title"
+                class="font-display text-lg font-bold text-white">
+                Atur Link Portal Utama
+              </h3>
+              <p class="text-xs text-slate-400">
+                Perubahan tersimpan otomatis di browser Anda (localStorage).
+              </p>
+            </div>
+          </div>
+          <button
+            id="close-settings-btn"
+            type="button"
+            class="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+            aria-label="Tutup modal">
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <form id="links-form" class="mt-5 space-y-4">
+          <div>
+            <label
+              for="input-myoguard"
+              class="mb-1.5 block text-xs font-semibold text-cyan-300">
+              1. URL 3D Perangkat Myo-Guard
+            </label>
+            <input
+              id="input-myoguard"
+              type="url"
+              required
+              placeholder="https://myoguard-beta.vercel.app/"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/30" />
+          </div>
+
+          <div>
+            <label
+              for="input-lifesync"
+              class="mb-1.5 block text-xs font-semibold text-blue-300">
+              2. URL Web App LifeSync
+            </label>
+            <input
+              id="input-lifesync"
+              type="url"
+              required
+              placeholder="https://lifesyncapp-phi.vercel.app/"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30" />
+          </div>
+
+          <div>
+            <label
+              for="input-doctor"
+              class="mb-1.5 block text-xs font-semibold text-rose-300">
+              3. URL Web Dashboard Dokter
+            </label>
+            <input
+              id="input-doctor"
+              type="url"
+              required
+              placeholder="https://doctorlifesync.vercel.app/"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-400/30" />
+          </div>
+
+          <div
+            class="flex flex-col-reverse gap-2.5 pt-3 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              id="reset-links-btn"
+              type="button"
+              class="rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-slate-800 hover:text-white">
+              Reset ke Default
+            </button>
+            <div class="flex gap-2">
+              <button
+                id="cancel-settings-btn"
+                type="button"
+                class="flex-1 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 sm:flex-none">
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="flex-1 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition-colors hover:bg-cyan-400 sm:flex-none">
+                Simpan Link
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-5 right-5 z-50 flex translate-y-4 items-center gap-2.5 rounded-2xl border border-cyan-500/40 bg-slate-900/95 px-4 py-3 text-sm font-medium text-white opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300"
+      role="status"
+      aria-live="polite">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-cyan-400"></i>
+      <span id="toast-message">Link berhasil diperbarui!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+      /**
+       * KONFIGURASI LINK PORTAL UTAMA
+       * Ganti URL di bawah ini secara permanen dengan tautan proyek Anda.
+       */
+      const PORTAL_LINKS = {
+        myoguard3D: "https://myoguard-beta.vercel.app/",
+        lifesyncApp: "https://lifesyncapp-phi.vercel.app/",
+        doctorDashboard: "https://doctorlifesync.vercel.app/",
+      };
+
+      const STORAGE_KEY = "lifesync_portal_links_v1";
+
+      // Initialize Lucide icons & bind UI events
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          if (window.lucide) {
+            lucide.createIcons();
+          }
+        } catch (err) {
+          console.error("Gagal memuat ikon Lucide:", err);
+        }
+
+        const linkElements = {
+          myoguard3D: document.getElementById("link-myoguard-3d"),
+          lifesyncApp: document.getElementById("link-lifesync-app"),
+          doctorDashboard: document.getElementById("link-doctor-dashboard"),
+        };
+
+        const modal = document.getElementById("settings-modal");
+        const form = document.getElementById("links-form");
+        const inputMyoGuard = document.getElementById("input-myoguard");
+        const inputLifeSync = document.getElementById("input-lifesync");
+        const inputDoctor = document.getElementById("input-doctor");
+
+        const openBtns = [
+          document.getElementById("open-settings-btn"),
+          document.getElementById("footer-settings-btn"),
+        ];
+        const closeBtns = [
+          document.getElementById("close-settings-btn"),
+          document.getElementById("cancel-settings-btn"),
+        ];
+        const resetBtn = document.getElementById("reset-links-btn");
+
+        // Mobile menu elements
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+        // Toast helper
+        const toast = document.getElementById("toast");
+        const toastMsg = document.getElementById("toast-message");
+        let toastTimeout;
+
+        function showToast(message) {
+          toastMsg.textContent = message;
+          toast.classList.remove("opacity-0", "translate-y-4");
+          toast.classList.add("opacity-100", "translate-y-0");
+          clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toast.classList.add("opacity-0", "translate-y-4");
+            toast.classList.remove("opacity-100", "translate-y-0");
+          }, 2800);
+        }
+
+        // Load saved links from localStorage or fallback to PORTAL_LINKS
+        function getActiveLinks() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              return {
+                myoguard3D: parsed.myoguard3D || PORTAL_LINKS.myoguard3D,
+                lifesyncApp: parsed.lifesyncApp || PORTAL_LINKS.lifesyncApp,
+                doctorDashboard:
+                  parsed.doctorDashboard || PORTAL_LINKS.doctorDashboard,
+              };
+            }
+          } catch (e) {
+            console.warn(
+              "localStorage tidak tersedia, menggunakan link default."
+            );
+          }
+          return { ...PORTAL_LINKS };
+        }
+
+        // Apply URLs to the 3 main buttons
+        function applyLinks(links) {
+          if (linkElements.myoguard3D)
+            linkElements.myoguard3D.href = links.myoguard3D;
+          if (linkElements.lifesyncApp)
+            linkElements.lifesyncApp.href = links.lifesyncApp;
+          if (linkElements.doctorDashboard)
+            linkElements.doctorDashboard.href = links.doctorDashboard;
+        }
+
+        // Open / Close Modal
+        function openModal() {
+          const current = getActiveLinks();
+          inputMyoGuard.value = current.myoguard3D;
+          inputLifeSync.value = current.lifesyncApp;
+          inputDoctor.value = current.doctorDashboard;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+
+        function closeModal() {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+
+        openBtns.forEach(
+          (btn) => btn && btn.addEventListener("click", openModal)
+        );
+        closeBtns.forEach(
+          (btn) => btn && btn.addEventListener("click", closeModal)
+        );
+
+        // Close modal when clicking backdrop
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal();
+        });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+            closeModal();
+          }
+        });
+
+        // Save updated links
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const updatedLinks = {
+            myoguard3D: inputMyoGuard.value.trim(),
+            lifesyncApp: inputLifeSync.value.trim(),
+            doctorDashboard: inputDoctor.value.trim(),
+          };
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedLinks));
+          } catch (err) {
+            console.warn("Tidak dapat menyimpan ke localStorage:", err);
+          }
+
+          applyLinks(updatedLinks);
+          closeModal();
+          showToast("Link portal berhasil disimpan!");
+        });
+
+        // Reset links to default PORTAL_LINKS
+        resetBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (err) {
+            console.warn("Gagal menghapus localStorage:", err);
+          }
+          applyLinks(PORTAL_LINKS);
+          inputMyoGuard.value = PORTAL_LINKS.myoguard3D;
+          inputLifeSync.value = PORTAL_LINKS.lifesyncApp;
+          inputDoctor.value = PORTAL_LINKS.doctorDashboard;
+          showToast("Link dikembalikan ke default.");
+        });
+
+        // Mobile navigation toggle
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+          });
+
+          mobileNavLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+              mobileMenu.classList.add("hidden");
+              mobileMenuBtn.setAttribute("aria-expanded", "false");
+            });
+          });
+        }
+
+        // Initial link application
+        applyLinks(getActiveLinks());
+      });
+    </script>
+  </body>
+</html>
